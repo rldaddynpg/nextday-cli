@@ -1,0 +1,12 @@
+{
+  "name": "nextday-cli",
+  "version": "0.1.0",
+  "description": "Find the next occurrence of a weekday after an ISO date.",
+  "type": "module",
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/weekday.ts && node --experimental-strip-types --check src/nextday.ts",
+    "test": "node --experimental-strip-types --test tests/nextday.test.ts"
+  },
+  "author": "Joao R.",
+  "license": "MIT"
+}
