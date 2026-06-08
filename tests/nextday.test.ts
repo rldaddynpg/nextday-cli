@@ -73,6 +73,18 @@ test('run prints the next date', () => {
   assert.deepEqual(result.err, []);
 });
 
+test('run accepts full weekday names', () => {
+  const result = capture(['2024-03-02', '--weekday', 'Friday']);
+  assert.equal(result.code, 0);
+  assert.deepEqual(result.out, ['2024-03-08']);
+});
+
+test('run prints version', () => {
+  const result = capture(['--version']);
+  assert.equal(result.code, 0);
+  assert.deepEqual(result.out, ['0.1.0']);
+});
+
 test('run reports usage failures', () => {
   const badDate = capture(['2024-02-30', '--weekday', 'fri']);
   assert.equal(badDate.code, 2);
