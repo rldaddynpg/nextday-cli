@@ -85,6 +85,12 @@ test('run prints version', () => {
   assert.deepEqual(result.out, ['0.1.0']);
 });
 
+test('run rejects missing weekday', () => {
+  const result = capture(['2024-03-01']);
+  assert.equal(result.code, 2);
+  assert.equal(result.err[0], 'error: missing --weekday');
+});
+
 test('run reports usage failures', () => {
   const badDate = capture(['2024-02-30', '--weekday', 'fri']);
   assert.equal(badDate.code, 2);
